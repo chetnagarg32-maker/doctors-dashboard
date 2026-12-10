@@ -4,18 +4,23 @@
 # In[ ]:
 
 
-import sqlite3
 import os
+import sqlite3
 
-path=r'D:\doctors dashboard\hims (1).db'
+BASE_DIR=os.path.dirname(os.path.abspath(__file__))
+path= os.path.join(BASE_DIR,"hims (1).db")
 
 print(os.path.exists(path))
+
+if not os.path.exists(path):
+  raise fileNotFoundError("database file not found!")
+
 print(os.path.getsize(path))
 
 conn=sqlite3.connect(path)
-cur = conn.cursor()
+cur=conn.cursor()
 
-cur.execute("PRAGMA integrity_check;")
+cur.execute("PRAGMA integrity_check")
 print(cur.fetchall())
 
 
